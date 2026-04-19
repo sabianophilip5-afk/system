@@ -1,0 +1,231 @@
+ /* Hearts inside envelope */
+.heart {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: red;
+    transform: rotate(45deg);
+    animation: floatHeart 2s linear infinite;
+    opacity: 0.8;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: red;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -6px;
+    left: 0;
+}
+
+.heart::after {
+    left: -6px;
+    top: 0;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) scale(0.8) rotate(45deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-80px) scale(1.2) rotate(45deg);
+        opacity: 0;
+    }
+}
+    /* Envelope */
+.envelope-wrapper {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.envelope {
+    position: relative;
+    width: 220px;
+    height: 170px;
+    background: #ff6f61;
+    cursor: pointer;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff3b2e;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.6s ease;
+}
+
+.letter {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    color: #333;
+    font-size: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+    text-align: left;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.6s ease;
+}
+
+/* Open animation */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    transform: translateY(0);
+}
+    /* Gallery */
+.gallery {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    justify-items: center;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.gallery img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid white;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 80px;
+}
+
+.card {
+    background: rgba(255,255,255,0.2);
+    padding: 30px;
+    border-radius: 15px;
+    display: inline-block;
+    color: white;
+}
+
+h1 { font-size: 50px; }
+p { font-size: 20px; }
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #ff6f61;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff3b2e;
+}
+
+/* Balloons */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 60px;
+    border-radius: 50%;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-120vh); }
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0.7;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Cake */
+.cake {
+    position: relative;
+    margin: 20px auto;
+    width: 120px;
+    height: 100px;
+}
+
+.layer {
+    position: absolute;
+    width: 120px;
+    height: 40px;
+    background: #ffb347;
+    border-radius: 10px;
+}
+
+.layer.top { top: 0; }
+.layer.middle { top: 30px; background: #ffcc70; }
+.layer.bottom { top: 60px; background: #ffa07a; }
+
+.candle {
+    position: absolute;
+    top: -30px;
+    left: 55px;
+    width: 10px;
+    height: 30px;
+    background: white;
+    cursor: pointer;
+}
+
+.flame {
+    position: absolute;
+    top: -15px;
+    left: -3px;
+    width: 15px;
+    height: 15px;
+    background: orange;
+    border-radius: 50%;
+    animation: flicker 0.2s infinite;
+}
+
+@keyframes flicker {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
